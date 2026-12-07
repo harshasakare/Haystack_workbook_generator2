@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+
+# Site data and internal documents
+*.xlsx
+*.csv
+*.pptx
+*.jpg
+
+# Scratch files
+_tmp_*
+_*_out*.txt
+6.0.0

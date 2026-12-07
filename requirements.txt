@@ -1,0 +1,26 @@
+# Haystack Workbook Validator — Python dependencies
+#
+# Install with:  pip install -r requirements.txt
+# Python 3.11+  required
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+PySide6>=6.6.0
+
+# ── Data processing ───────────────────────────────────────────────────────────
+pandas>=2.1.0
+numpy>=1.26.0
+
+# ── Excel I/O & formatting ────────────────────────────────────────────────────
+# openpyxl 3.1.0+ required for CellRichText (bracket highlighting)
+openpyxl>=3.1.2
+
+# ── AI-assist equipment matching (optional — only needed to use that sub-tool) ─
+# openai>=1.30.0
+
+# ── MCP persistent memory (optional — only needed for 'Enable persistent
+#    memory (MCP)' in AI Settings; also requires Node.js/npx on this machine
+#    to launch @modelcontextprotocol/server-memory) ────────────────────────────
+# mcp>=2.0.0
+
+# ── Build (optional — only needed for packaging) ──────────────────────────────
+# pyinstaller>=6.0.0

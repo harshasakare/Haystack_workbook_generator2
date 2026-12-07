@@ -1,0 +1,216 @@
+{
+    "required": {
+        "point": {
+            "*": [
+                {
+                    "with": [
+                        "minVal",
+                        "maxVal"
+                    ],
+                    "mode": "all"
+                }
+            ]
+        },
+        "equip": {
+            "*": [
+                {
+                    "scope_filters": [
+                        {
+                            "with": [
+                                "BBAI_OVRD_CMD"
+                            ],
+                            "mode": "any"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "with": [
+                                "BBAI_OVRD_STS"
+                            ],
+                            "mode": "all"
+                        }
+                    ]
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "with": [
+                                "SAT_COOL_SP"
+                            ],
+                            "mode": "any"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "with": [
+                                "SAT_HEAT_SP"
+                            ],
+                            "mode": "all"
+                        }
+                    ]
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "with": [
+                                "SAT_HEAT_SP"
+                            ],
+                            "mode": "any"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "with": [
+                                "SAT_COOL_SP"
+                            ],
+                            "mode": "all"
+                        }
+                    ]
+                }
+            ],
+            "dis": [
+                {
+                    "scope_filters": [
+                        {
+                            "eq": "BBAI"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "count": {
+                                "gte": 1
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "warning": {
+        "point": {
+            "dis": [
+                {
+                    "scope_filters": [
+                        {
+                            "pattern": ".*TEMP.*"
+                        }
+                    ],
+                    "subscopes": {
+                        "unit": [
+                            {
+                                "list": [
+                                    "F",
+                                    "K",
+                                    "C"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "pattern": "-ROOM_TEMP_SP-"
+                        }
+                    ],
+                    "subscopes": {
+                        "objectType": [
+                            {
+                                "ne": "AI"
+                            }
+                        ],
+                        "writable": [
+                            {
+                                "eq": 1
+                            }
+                        ]
+                    }
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "pattern": "-OCC_MODE-"
+                        }
+                    ],
+                    "subscopes": {
+                        "writable": [
+                            {
+                                "eq": 1
+                            }
+                        ]
+                    }
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "pattern": "-SAT_SP-"
+                        }
+                    ],
+                    "subscopes": {
+                        "writable": [
+                            {
+                                "eq": 1
+                            }
+                        ]
+                    }
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "pattern": "-SAT_COOL_SP-"
+                        }
+                    ],
+                    "subscopes": {
+                        "writable": [
+                            {
+                                "eq": 1
+                            }
+                        ]
+                    }
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "pattern": "-SAT_HEAT_SP-"
+                        }
+                    ],
+                    "subscopes": {
+                        "writable": [
+                            {
+                                "eq": 1
+                            }
+                        ]
+                    }
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "eq": "100-BBAI-BBAI_OVRD_STS-MV-N"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "count": {
+                                "gte": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "scope_filters": [
+                        {
+                            "eq": "100-BBAI-BBAI_OVRD_CMD-MV-N"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "count": {
+                                "gte": 1
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
